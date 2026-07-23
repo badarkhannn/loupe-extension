@@ -1,0 +1,328 @@
+:root{
+  --ink: #1C1A17;
+  --ink-soft: #26221D;
+  --paper: #F6F1E7;
+  --paper-dim: #EAE2D2;
+  --safelight: #E8491E;
+  --safelight-dim: #C43C17;
+  --brass: #C9A227;
+  --moss: #5C7A5E;
+  --mist: #8B8578;
+  --line: rgba(246,241,231,0.12);
+
+  --display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  width: 392px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+}
+
+.app{ display:flex; flex-direction:column; }
+
+/* ---------- header ---------- */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 16px 18px 14px;
+}
+.brand-mark{
+  color: var(--safelight);
+  display:flex;
+  flex-shrink:0;
+}
+.brand-text h1{
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 700;
+  margin:0;
+  letter-spacing: 0.2px;
+  color: var(--paper);
+}
+.brand-text p{
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 1.4px;
+  color: var(--brass);
+  margin: 2px 0 0;
+}
+
+/* film-perforation strip: the signature motif */
+.sprocket{
+  height: 12px;
+  background-image: radial-gradient(circle, var(--brass) 1.6px, transparent 1.9px);
+  background-size: 17px 100%;
+  background-position: 8px center;
+  background-repeat: repeat-x;
+  opacity: 0.55;
+}
+
+/* ---------- stage / states ---------- */
+#stage{
+  padding: 18px;
+  min-height: 220px;
+  display:flex;
+  flex-direction:column;
+}
+
+.state{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap: 12px;
+  margin: auto 0;
+  padding: 20px 6px;
+}
+.state svg{ color: var(--mist); }
+.state h2{
+  font-family: var(--display);
+  font-size: 16px;
+  margin: 0;
+  color: var(--paper);
+}
+.state p{
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mist);
+  margin: 0;
+  max-width: 270px;
+}
+.state .url-chip{
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--brass);
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 12px;
+  max-width: 300px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* buttons */
+.btn{
+  appearance:none;
+  border:none;
+  cursor:pointer;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13.5px;
+  border-radius: 10px;
+  padding: 11px 20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap: 8px;
+  transition: transform .12s ease, background .15s ease, opacity .15s ease;
+}
+.btn:active{ transform: scale(0.97); }
+.btn:disabled{ opacity: 0.5; cursor:not-allowed; }
+.btn-primary{
+  background: var(--safelight);
+  color: var(--paper);
+  width: 100%;
+}
+.btn-primary:hover:not(:disabled){ background: var(--safelight-dim); }
+.btn-ghost{
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  font-size: 12px;
+}
+.btn-ghost:hover{ border-color: var(--brass); color: var(--brass); }
+.btn-link{
+  background:none;
+  border:none;
+  color: var(--brass);
+  font-size: 12px;
+  font-weight: 600;
+  cursor:pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px;
+}
+
+/* ---------- results toolbar ---------- */
+.toolbar{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom: 12px;
+}
+.toolbar .count{
+  font-family: var(--display);
+  font-size: 14px;
+  color: var(--paper);
+}
+.toolbar .count b{ color: var(--safelight); }
+.toolbar .dims{
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--mist);
+  display:block;
+  margin-top: 2px;
+}
+
+/* ---------- contact sheet grid ---------- */
+.sheet{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 2px 2px 2px 0;
+  margin-right: -4px;
+}
+.sheet::-webkit-scrollbar{ width: 6px; }
+.sheet::-webkit-scrollbar-thumb{ background: var(--line); border-radius: 4px; }
+
+.frame{
+  position:relative;
+  aspect-ratio: 1 / 1;
+  background: var(--ink-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  overflow:hidden;
+  cursor:pointer;
+  outline-offset: 2px;
+}
+.frame.selected{
+  border-color: var(--safelight);
+  box-shadow: 0 0 0 1px var(--safelight);
+}
+.frame img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  opacity: 0.92;
+}
+.frame .num{
+  position:absolute;
+  top: 4px;
+  left: 5px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--brass);
+  background: rgba(28,26,23,0.72);
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+.frame .check{
+  position:absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(246,241,231,0.65);
+  background: rgba(28,26,23,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.frame.selected .check{
+  background: var(--safelight);
+  border-color: var(--safelight);
+}
+.frame .check svg{
+  width: 10px; height:10px;
+  opacity:0;
+  color: var(--paper);
+}
+.frame.selected .check svg{ opacity:1; }
+
+.frame .expand{
+  position:absolute;
+  top: 4px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(28,26,23,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--paper);
+  opacity:0;
+  transition: opacity .12s ease;
+}
+.frame:hover .expand{ opacity:0.9; }
+.frame .expand svg{ width:10px; height:10px; }
+
+/* ---------- footer / download bar ---------- */
+.footer{
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--line);
+}
+.progress-wrap{
+  height: 6px;
+  background: var(--ink-soft);
+  border-radius: 4px;
+  overflow:hidden;
+  margin-bottom: 10px;
+}
+.progress-bar{
+  height:100%;
+  background: var(--brass);
+  width: 0%;
+  transition: width .2s ease;
+}
+.progress-label{
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--mist);
+  display:flex;
+  justify-content:space-between;
+  margin-bottom: 8px;
+}
+
+.done{
+  display:flex;
+  align-items:flex-start;
+  gap: 10px;
+}
+.done .tick{
+  color: var(--moss);
+  flex-shrink:0;
+  margin-top: 1px;
+}
+.done h3{
+  font-family: var(--display);
+  font-size: 14px;
+  margin: 0 0 3px;
+  color: var(--paper);
+}
+.done p{
+  font-size: 11.5px;
+  color: var(--mist);
+  margin:0;
+  line-height:1.5;
+}
+.done .path{
+  color: var(--brass);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.spinner{
+  width: 16px; height:16px;
+  border-radius:50%;
+  border: 2px solid rgba(246,241,231,0.3);
+  border-top-color: var(--paper);
+  animation: spin .7s linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }

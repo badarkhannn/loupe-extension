@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Loupe</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="26" height="26">
+          <circle cx="21" cy="21" r="14" fill="none" stroke="currentColor" stroke-width="3.5"/>
+          <line x1="31" y1="31" x2="42" y2="42" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="21" cy="21" r="6.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Loupe</h1>
+        <p>HD PHOTO GRABBER · ETSY</p>
+      </div>
+    </header>
+
+    <div class="sprocket" aria-hidden="true"></div>
+
+    <main id="stage">
+      <!-- populated by popup.js -->
+    </main>
+
+    <div class="sprocket" aria-hidden="true"></div>
+
+    <footer id="footer" class="footer" hidden></footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
